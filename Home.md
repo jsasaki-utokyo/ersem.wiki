@@ -30,13 +30,30 @@ To modify source code, create and checkout a new topic branch.
 ## Intel ifort
 
 ```bash
-export GOTM_BASE=~/Github/gotm/code
-export FABM_ERSEM_BASE=~/Github/ersem
-export FABM_HOST=0d
-export CMAKE_Fortran_COMPILER=ifort
+#!/bin/bash
+
+CMAKE_FLAG=""
+while getopts "f:" flag; do
+    case "${flag}" in
+        f) CMAKE_FLAG=${OPTARG};;
+    esac
+done
+
+CPU="$(nproc)"
+FABM_HOST=0d
+
+CMAKE_Fortran_COMPILER=ifort
+
+GOTM_BASE=~/Github/gotm/code
+FABM_ERSEM_BASE=~/Github/ersem
+FABM_BASE=~/Github/fabm/src/drivers/$FABM_HOST
+
+CMAKE_INSTALL_PREFIX=~/local/fabm/$FABM_HOST/$CMAKE_Fortran_COMPILER
+
+echo $CMAKE_FLAG
 
 rm -rf ~/build  # Delete if exits.
 mkdir ~/build && cd ~/build
-cmake ~/Github/fabm/src/drivers/0d -DGOTM_BASE=$GOTM_BASE -DFABM_ERSEM_BASE=$FABM_ERSEM_BASE -DFABM_HOST=$FABM_HOST -DCMAKE_Fortran_COMPILER=$CMAKE_Fortran_COMPILER
-make install -j 4  # Argument of -j is the number of available cores
+cmake $FABM_BASE -DGOTM_BASE=$GOTM_BASE -DFABM_ERSEM_BASE=$FABM_ERSEM_BASE -DFABM_HOST=$FABM_HOST -DCMAKE_Fortran_COMPILER=$CMAKE_Fortran_COMPILER -DCMAKE_INSTALL_PREFIX=$CMAKE_INSTALL_PREFIX $CMAKE_FLAG
+make install -j $CPU
 ```
