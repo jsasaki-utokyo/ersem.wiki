@@ -49,7 +49,7 @@ FABM_ERSEM_BASE=~/Github/ersem
 FABM_BASE=~/Github/fabm/src/drivers/$FABM_HOST
 CMAKE_BUILD_TYPE=#Debug
 
-CMAKE_INSTALL_PREFIX=~/local/fabm/$FABM_HOST/$CMAKE_Fortran_COMPILER
+CMAKE_INSTALL_PREFIX=~/local/fabm-${CMAKE_Fortran_COMPILER}/${FABM_HOST}
 
 echo $CMAKE_FLAG
 
