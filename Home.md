@@ -44,7 +44,7 @@ FABM_HOST=0d
 
 # Select ifort or gfortran
 CMAKE_Fortran_COMPILER=ifort
-FFLAGS=-O3
+# FFLAGS=-O3
 
 GOTM_BASE=~/Github/gotm/code
 FABM_ERSEM_BASE=~/Github/ersem
