@@ -42,12 +42,13 @@ done
 CPU="$(nproc)"
 FABM_HOST=0d
 
+# Select ifort or gfortran
 CMAKE_Fortran_COMPILER=ifort
 
 GOTM_BASE=~/Github/gotm/code
 FABM_ERSEM_BASE=~/Github/ersem
 FABM_BASE=~/Github/fabm/src/drivers/$FABM_HOST
-CMAKE_BUILD_TYPE=#Debug
+# CMAKE_BUILD_TYPE=Debug
 
 CMAKE_INSTALL_PREFIX=~/local/fabm-${CMAKE_Fortran_COMPILER}/${FABM_HOST}
 
