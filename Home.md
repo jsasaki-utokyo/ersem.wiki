@@ -1,8 +1,8 @@
 # Installing ersem-fabm0d on Linux
 
 Suppose the required repositories were cloned in `~/Github/`; compilers, cmake, and netcdf libraries were installed.
-
 A temporary directory `~/build/` is used for building processes. The executable will be installed in `~/local/fabm/0d/bin/`. 
+See the [official instruction](https://ersem.readthedocs.io/en/latest/developers/fabm0d-dev.html)
 
 ## Clone fabm, ersem, and gotm repositories
 
@@ -27,7 +27,7 @@ git clone git@github.com:jsasaki-utokyo/ersem.git # main branch (default)
 
 To modify source code, create and checkout a new topic branch.
 
-## Intel ifort
+## Installing with ifort or gfortran
 
 ```bash
 #!/bin/bash
@@ -44,6 +44,7 @@ FABM_HOST=0d
 
 # Select ifort or gfortran
 CMAKE_Fortran_COMPILER=ifort
+FFLAGS=-O3
 
 GOTM_BASE=~/Github/gotm/code
 FABM_ERSEM_BASE=~/Github/ersem
