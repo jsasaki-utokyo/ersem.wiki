@@ -4,7 +4,7 @@ Suppose the required repositories were cloned in `~/Github/`; compilers, cmake, 
 A temporary directory `~/build/` is used for building processes. The executable will be installed in `~/local/fabm-ifort/0d/bin/` for Intel ifort and `~/local/fabm-gfortran/0d/bin` for gfortran. 
 See the [official instructions](https://ersem.readthedocs.io/en/latest/developers/fabm0d-dev.html).
 
-## Clone fabm, ersem, and gotm repositories
+## Cloning fabm, ersem, and gotm repositories
 
 To get the source codes, clone **gotm** and its submodule once. We will not modify the gotm source codes.
 
