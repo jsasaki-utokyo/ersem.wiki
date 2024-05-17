@@ -30,6 +30,7 @@ To modify source codes, create and checkout a new topic branch.
 ## Installing with ifort or gfortran
 
 Edit the following executable bash script **install_ersem_fabm0d.sh** and execute like `./install_ersem_fabm0d.sh`.
+This script may be added in `Github/fabm/src/drivers/0d/`.
 
 ```bash
 #!/bin/bash
