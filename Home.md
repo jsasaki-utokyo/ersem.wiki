@@ -1,12 +1,12 @@
 # Installing ersem-fabm0d on Linux
 
 Suppose the required repositories were cloned in `~/Github/`; compilers, cmake, and netcdf libraries were installed.
-A temporary directory `~/build/` is used for building processes. The executable will be installed in `~/local/fabm/0d/bin/`. 
-See the [official instruction](https://ersem.readthedocs.io/en/latest/developers/fabm0d-dev.html)
+A temporary directory `~/build/` is used for building processes. The executable will be installed in `~/local/fabm-ifort/0d/bin/` for Intel ifort and `~/local/fabm-gfortran/0d/bin` for gfortran. 
+See the [official instructions](https://ersem.readthedocs.io/en/latest/developers/fabm0d-dev.html).
 
 ## Clone fabm, ersem, and gotm repositories
 
-First, clone **gotm** and its submodule once. The gotm source codes will not be modified by ourselves.
+To get the source codes, clone **gotm** and its submodule once. We will not modify the gotm source codes.
 
 ```bash
 cd ~/Github
@@ -17,7 +17,7 @@ cd code
 git submodule update --init --recursive
 ```
 
-Then, clone **fabm** and **ersem**.
+Next, clone **fabm** and **ersem**. 
 
 ```bash
 cd ~/Github
@@ -25,12 +25,15 @@ git clone git@github.com:jsasaki-utokyo/fabm.git  # main branch (default)
 git clone git@github.com:jsasaki-utokyo/ersem.git # main branch (default)
 ```
 
-To modify source code, create and checkout a new topic branch.
+To modify source codes, create and checkout a new topic branch.
 
 ## Installing with ifort or gfortran
 
+Edit the following bash script **install_ersem_fabm0d.sh** and execute it.
+
 ```bash
 #!/bin/bash
+# install_ersem_fabm0d.sh
 
 CMAKE_FLAG=""
 while getopts "f:" flag; do
