@@ -67,7 +67,7 @@ make install -j $CPU
 
 # Installing ersem-gotm on Linux
 
-Following **Installing ersem-fabm0d on Linux** above, cloning fabm, ersem, and gotm repositories.
+Following **Installing ersem-fabm0d on Linux** above, cloning fabm, ersem, and gotm repositories. See the [official instructions](https://ersem.readthedocs.io/en/latest/developers/gotm-dev.html).
 
 ## Installing with ifort or gfortran
 
